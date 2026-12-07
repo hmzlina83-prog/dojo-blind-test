@@ -26,27 +26,73 @@ function generateType(typeName, typeSchema) {
   const generatedCode = getGeneratedCode(typeName, typeSchema);
 
   writeFile(`${targetDirectory}/${typeName}.ts`, generatedCode);
+
 }
 
 function getGeneratedCode(typeName, typeSchema) {
-  const generatedType = getGeneratedType(typeSchema);
+  const importation = new Set();
+  const generatedType = getGeneratedType(typeSchema,importation);
+  
+  importation.delete(typeName); // un type ne s'importe pas lui-même
 
-  return `export type ${typeName} = ${generatedType};`;
+  let imports = "";
+  for (const name of importation) {
+    imports += `import { ${name} } from "./${name}";\n`;
+  }
+  
+  return 'import { ${\n export type ${typeName} = ${generatedType};`;
+
 }
 
-function getGeneratedType(typeSchema) {
-  const schemaType = typeSchema.type;
 
+function getGeneratedType(typeSchema, importation) {
+  const schemaType = typeSchema.type;
+  
+  if (typeSchema.$ref) {
+    const refType = typeSchema.$ref.split("/").pop();
+    importation.add(refType);
+    return refType;
+  }
   // TO DO: Generate typescript code from schema
+
   switch (schemaType) {
     case "number":
+      return "number"
     case "integer":
+      return "integer"
     case "string":
+      return "string"
     case "boolean":
+      return "boolean"
     case "array":
-    case "object":
+      return "array"
+      case "object":
+        if (typeSchema.properties) {
+          
+          let result = "{\n";
+          for (const name in typeSchema.properties) {
+            const type = getGeneratedType(typeSchema.properties[name]);
+            const isRequired = typeSchema.required && typeSchema.required.includes(name);
+          
+            let optional;
+            if (isRequired) {
+              optional = "";
+            } else {
+              optional = "?";
+            }
+
+            result += `  ${name}${optional}: ${type};\n`;
+          }
+          result += "}";
+          return result;
+        }
+        
+      
+        return "object";
     default:
       return "";
+
+
   }
 }
 

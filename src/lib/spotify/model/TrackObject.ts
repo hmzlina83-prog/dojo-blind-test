@@ -1,0 +1,22 @@
+export type TrackObject = {
+  album?: ;
+  artists?: array;
+  available_markets?: array;
+  disc_number?: integer;
+  duration_ms?: integer;
+  explicit?: boolean;
+  external_ids?: ;
+  external_urls?: ;
+  href?: string;
+  id?: string;
+  is_playable?: boolean;
+  linked_from?: ;
+  restrictions?: ;
+  name?: string;
+  popularity?: integer;
+  preview_url?: string;
+  track_number?: integer;
+  type?: string;
+  uri?: string;
+  is_local?: boolean;
+};
