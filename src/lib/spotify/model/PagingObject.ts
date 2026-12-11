@@ -1,8 +1,9 @@
+
 export type PagingObject = {
   href: string;
-  limit: integer;
+  limit: number;
   next: string;
-  offset: integer;
+  offset: number;
   previous: string;
-  total: integer;
+  total: number;
 };

@@ -1,5 +1,6 @@
+
 export type ImageObject = {
   url: string;
-  height: integer;
-  width: integer;
+  height: number;
+  width: number;
 };

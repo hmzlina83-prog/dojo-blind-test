@@ -1,4 +1,5 @@
+
 export type PlaylistTracksRefObject = {
   href?: string;
-  total?: integer;
+  total?: number;
 };

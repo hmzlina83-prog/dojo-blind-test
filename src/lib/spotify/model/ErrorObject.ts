@@ -1,4 +1,5 @@
+
 export type ErrorObject = {
-  status: integer;
+  status: number;
   message: string;
 };

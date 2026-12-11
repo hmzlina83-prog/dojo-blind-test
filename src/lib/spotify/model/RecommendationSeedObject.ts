@@ -1,8 +1,9 @@
+
 export type RecommendationSeedObject = {
-  afterFilteringSize?: integer;
-  afterRelinkingSize?: integer;
+  afterFilteringSize?: number;
+  afterRelinkingSize?: number;
   href?: string;
   id?: string;
-  initialPoolSize?: integer;
+  initialPoolSize?: number;
   type?: string;
 };

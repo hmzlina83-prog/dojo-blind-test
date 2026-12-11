@@ -1,1 +1,2 @@
-export type Mode = integer;
+
+export type Mode = number;

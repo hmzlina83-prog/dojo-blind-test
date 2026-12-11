@@ -1,1 +1,3 @@
-export type SimplifiedEpisodeObject = object;
+import { EpisodeBase } from "./EpisodeBase";
+
+export type SimplifiedEpisodeObject = EpisodeBase;

@@ -1,1 +1,2 @@
-export type TimeSignature = integer;
+
+export type TimeSignature = number;

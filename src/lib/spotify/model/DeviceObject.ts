@@ -1,3 +1,4 @@
+
 export type DeviceObject = {
   id?: string;
   is_active?: boolean;
@@ -5,6 +6,6 @@ export type DeviceObject = {
   is_restricted?: boolean;
   name?: string;
   type?: string;
-  volume_percent?: integer;
+  volume_percent?: number;
   supports_volume?: boolean;
 };

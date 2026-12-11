@@ -1,7 +1,9 @@
+import { CursorObject } from "./CursorObject";
+
 export type CursorPagingObject = {
   href?: string;
-  limit?: integer;
+  limit?: number;
   next?: string;
-  cursors?: ;
-  total?: integer;
+  cursors?: CursorObject;
+  total?: number;
 };

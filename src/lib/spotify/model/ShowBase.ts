@@ -1,19 +1,23 @@
+import { CopyrightObject } from "./CopyrightObject";
+import { ExternalUrlObject } from "./ExternalUrlObject";
+import { ImageObject } from "./ImageObject";
+
 export type ShowBase = {
-  available_markets: array;
-  copyrights: array;
+  available_markets: string[];
+  copyrights: CopyrightObject[];
   description: string;
   html_description: string;
   explicit: boolean;
-  external_urls: ;
+  external_urls: ExternalUrlObject;
   href: string;
   id: string;
-  images: array;
+  images: ImageObject[];
   is_externally_hosted: boolean;
-  languages: array;
+  languages: string[];
   media_type: string;
   name: string;
   publisher: string;
   type: string;
   uri: string;
-  total_episodes: integer;
+  total_episodes: number;
 };
